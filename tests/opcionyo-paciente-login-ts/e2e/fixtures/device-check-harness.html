@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Device Check Harness (referencia local, sin AWS Chime)</title>
+</head>
+<body>
+  <!--
+    Harness mínimo que reproduce SOLO el paso que precede a cualquier sesión
+    Chime: pedir cámara/mic vía getUserMedia y reaccionar al resultado. No usa
+    el SDK de Chime ni credenciales de AWS — sirve para probar, de forma
+    aislada y reproducible, la lógica de "permiso concedido" vs "permiso
+    denegado" que la app real también debe manejar antes de unirse a la
+    videollamada. Referencia para adaptar a los selectores reales del flujo
+    de "Unirme" en la cita agendada una vez confirmados.
+  -->
+  <h1>Chequeo de cámara y micrófono</h1>
+  <button id="solicitar-permiso">Solicitar cámara y micrófono</button>
+  <p id="estado" data-estado="inicial">Sin solicitar aún</p>
+  <video id="preview" autoplay playsinline muted></video>
+
+  <script>
+    const boton = document.getElementById('solicitar-permiso');
+    const estado = document.getElementById('estado');
+    const video = document.getElementById('preview');
+
+    boton.addEventListener('click', async () => {
+      estado.textContent = 'Solicitando...';
+      estado.dataset.estado = 'solicitando';
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        video.srcObject = stream;
+        estado.textContent = 'Cámara activa';
+        estado.dataset.estado = 'activa';
+      } catch (error) {
+        estado.textContent = `Permiso denegado: ${error.name}`;
+        estado.dataset.estado = 'denegado';
+        estado.dataset.errorName = error.name;
+      }
+    });
+  </script>
+</body>
+</html>
