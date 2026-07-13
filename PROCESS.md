@@ -185,4 +185,4 @@ Considero que comprender primero el negocio, seleccionar los escenarios de mayor
 
 ## Flujo D — Videollamadas con AWS Chime
 
-No se realizaron pruebas automatizadas sobre el flujo de videollamadas con **AWS Chime**.
+Se realizo 1  pruebas automatizadas sobre el flujo de videollamadas con **AWS Chime**.
